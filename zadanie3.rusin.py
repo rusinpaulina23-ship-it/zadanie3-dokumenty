@@ -85,7 +85,13 @@ class DocTransform:
         return self.tf(img)
 
 
-def train(data_dir: str = "/workspaces/dataset", epochs: int = 6, batch_size: int = 16, lr: float = 3e-4, model_path: str = "/workspaces/model.pth") -> None:
+def train(
+    data_dir: str = "/workspaces/dataset",
+    epochs: int = 6,
+    batch_size: int = 16,
+    lr: float = 3e-4,
+    model_path: str = "/workspaces/model.pth",
+) -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     train_ds = datasets.ImageFolder(os.path.join(data_dir, "train"), transform=DocTransform(is_train=True))
     val_ds = datasets.ImageFolder(os.path.join(data_dir, "val"), transform=DocTransform(is_train=False))
@@ -147,5 +153,6 @@ def predict(image_path: str, model_path: str = "/workspaces/model.pth") -> dict[
 
 
 if __name__ == "__main__":
+    # Oczekiwane klasy dokumentów: "dowod_osobisty", "faktura"
     train()
-    print(predict("/workspaces/dataset/val/invoice/invoice_0.png"))
+    print(predict("/workspaces/dataset/val/faktura/faktura_0.png"))
